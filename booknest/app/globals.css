@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+
+
+
+
+
+
+
+/* BookNest Global Theme */
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #FAF9F5;
+  --surface: #FFFFFF;
+  --surface-secondary: #F2F4EF;
+  --surface-hover: #F3F6F1;
+
+  --foreground: #263B30;
+  --heading: #203B30;
+  --muted: #899084;
+
+  --border: #E8E7DF;
+  --border-secondary: #EAE7DF;
+
+  --primary: #315443;
+  --primary-foreground: #FFFFFF;
+
+  --accent: #A77B45;
+  --danger: #DC2626;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #111A16;
+  --surface: #1B2821;
+  --surface-secondary: #24352B;
+  --surface-hover: #2B4034;
+
+  --foreground: #E5EDE7;
+  --heading: #F2F6F2;
+  --muted: #A1B0A5;
+
+  --border: #34483B;
+  --border-secondary: #34483B;
+
+  --primary: #8CAF96;
+  --primary-foreground: #142019;
+
+  --accent: #D1A66C;
+  --danger: #F87171;
+}
+
+/* Global application colors */
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--background);
+  color: var(--foreground);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+/* Reusable theme utilities */
+
+.theme-bg {
+  background-color: var(--background) !important;
+}
+
+.theme-surface {
+  background-color: var(--surface) !important;
+}
+
+.theme-surface-secondary {
+  background-color: var(--surface-secondary) !important;
+}
+
+.theme-text {
+  color: var(--foreground) !important;
+}
+
+.theme-heading {
+  color: var(--heading) !important;
+}
+
+.theme-muted {
+  color: var(--muted) !important;
+}
+
+.theme-border {
+  border-color: var(--border) !important;
+}
+
+.theme-primary {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+html[data-theme="light"] {
+  --card: #FFFFFF;
+  --background: #FAF9F5;
+}
+
+html[data-theme="dark"] {
+  --card: #202D26;
+  --background: #111A16;
+}
+
+html[data-theme="dark"] select option {
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+html[data-theme="dark"] select option {
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+
+
+
+/* Only Book Editor page */
+/* .book-editor-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+} */
+
+/* Hide only Book Editor outer scrollbar */
+/* .book-editor-page::-webkit-scrollbar {
+  display: none;
+}
+
+.book-editor-page {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+} */
+
+
+/* Book Editor page only - hide browser scrollbar */
+/* html:has(.book-editor-page),
+body:has(.book-editor-page) {
+  height: 100%;
+  overflow: hidden !important;
+} */
+
+/* Book Editor container */
+/* .book-editor-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.book-editor-page::-webkit-scrollbar {
+  display: none;
+} */
+
+html:has(.book-editor-page),
+body:has(.book-editor-page) {
+  overflow: hidden !important;
+  height: 100%;
+}
+
+.book-editor-page {
+  position: relative;
+  width: 100%;
+  height: calc(100dvh - 72px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 
+html:has(.book-editor-page),
+body:has(.book-editor-page) {
+  height: 100%;
+  overflow: hidden !important;
+}
+
+.book-editor-page {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+} */
+
+
+
+/* Only Book Editor page */
+/* .book-editor-page {
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+} */
+
+/* Hide only outer scrollbar */
+/* .book-editor-page::-webkit-scrollbar {
+  display: none;
+}
+
+.book-editor-page {
+  scrollbar-width: none;
+} */
+
+
+/* Book Editor only */
+/* .book-editor-page {
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.book-editor-page::-webkit-scrollbar {
+  display: none;
+} */
+

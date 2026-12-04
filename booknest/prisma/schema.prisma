@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum BookFormat {
+  PDF
+  EPUB
+}
+
+model Book {
+  id          String  @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  author      String?
+  description String?
+
+  format     BookFormat
+  storageKey String     @unique
+  mimeType   String
+  fileSize   BigInt
+
+  totalPages Int?
+  coverKey   String?
+
+  isPublished Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([title])
+  @@index([author])
+  @@index([isPublished])
+  @@map("books")
+}
